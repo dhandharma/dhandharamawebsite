@@ -58,11 +58,11 @@ export function AboutStory() {
             <p>
               We understand that your gold ornaments carry deep emotional and family value. At {site.name}, we focus on
               fair, transparent valuation per gram, prompt financial assistance without cumbersome procedures, and
-              careful custody of your gold at our {site.address.locality} branch in {site.address.district}.
+              careful custody of your gold.
             </p>
             <p>
               Whether you need cash against gold, support for a family need or capital for your business, our advisors
-              at the {site.address.locality} branch are here to help you find the right option.
+              are here to help you find the right option.
             </p>
           </Reveal>
 

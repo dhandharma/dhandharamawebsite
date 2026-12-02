@@ -2,7 +2,7 @@ import { SITE_URL, site } from "@/lib/site";
 
 /**
  * schema.org FinancialService, using only details that exist in the site content.
- * Postal code, geo coordinates and social profiles are intentionally omitted until confirmed.
+ * Describes the Ponnani branch. Geo coordinates and social profiles are omitted until confirmed.
  */
 export function StructuredData() {
   const data = {
@@ -19,6 +19,7 @@ export function StructuredData() {
       streetAddress: site.address.street,
       addressLocality: site.address.locality,
       addressRegion: site.address.region,
+      postalCode: site.address.postalCode,
       addressCountry: "IN",
     },
     areaServed: site.areas.map((name) => ({ "@type": "City", name })),

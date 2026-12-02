@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/ContactForm";
-import { mapsUrl, site } from "@/lib/site";
+import { branchMapsUrl, branches, site } from "@/lib/site";
 
 function InfoCard({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
@@ -20,7 +20,6 @@ function InfoCard({ icon, label, children }: { icon: ReactNode; label: string; c
 
 /** Contact details + enquiry form. Pulls up over the page hero (the hero reserves space with `overlap`). */
 export function Contact() {
-  const { address } = site;
   return (
     // flow-root stops the container's negative top margin collapsing through the section,
     // which would otherwise paint this section's background over the bottom of the hero.
@@ -49,21 +48,35 @@ export function Contact() {
 
           <Reveal delay={120}>
             <InfoCard icon={<MapPin aria-hidden="true" className="size-6" />} label="Visit us">
-              <address className="not-italic">
-                <p className="font-semibold leading-snug text-brand">
-                  {site.name}
-                  <br />
-                  {address.street}, {address.locality}
-                  <br />
-                  {address.district}, {address.region}
-                </p>
-                <div className="mt-4">
-                  <ButtonLink href={mapsUrl} target="_blank" rel="noopener noreferrer" variant="outline" className="px-4 py-2 text-sm">
-                    Get directions
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </ButtonLink>
-                </div>
-              </address>
+              <div className="flex flex-col divide-y divide-line">
+                {branches.map((branch) => (
+                  <address key={branch.id} className="py-4 not-italic first:pt-0 last:pb-0">
+                    <p className="font-semibold text-brand">
+                      {branch.name}
+                      {branch.note && <span className="ml-2 text-sm font-normal text-muted">({branch.note})</span>}
+                    </p>
+                    <p className="mt-1 leading-6 text-muted">
+                      {site.name}
+                      {branch.lines.map((line) => (
+                        <span key={line} className="block">
+                          {line}
+                        </span>
+                      ))}
+                      <span className="block">PIN {branch.pin}</span>
+                    </p>
+                    <ButtonLink
+                      href={branchMapsUrl(branch)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      variant="outline"
+                      className="mt-3 px-4 py-2 text-sm"
+                    >
+                      Get directions
+                      <span className="sr-only"> to {branch.name} (opens in a new tab)</span>
+                    </ButtonLink>
+                  </address>
+                ))}
+              </div>
             </InfoCard>
           </Reveal>
 

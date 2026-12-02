@@ -26,7 +26,7 @@ export function About() {
           <p className="text-lg leading-8 text-muted">
             We understand that your gold ornaments carry deep emotional and family value. At {site.name}, we focus on
             fair, transparent valuation per gram, prompt financial assistance without cumbersome procedures, and careful
-            custody of your gold at our {site.address.locality} branch in {site.address.district}.
+            custody of your gold.
           </p>
           <div>
             <Link

@@ -78,10 +78,12 @@ export function Hero() {
                     </ButtonLink>
                   </div>
 
-                  <p className="flex items-center gap-4 pt-3 text-xs font-medium uppercase tracking-[0.14em] text-white/55">
-                    <span aria-hidden="true" className="h-px w-10 bg-accent/60" />
-                    {slide.footnote}
-                  </p>
+                  {"footnote" in slide && (
+                    <p className="flex items-center gap-4 pt-3 text-xs font-medium uppercase tracking-[0.14em] text-white/55">
+                      <span aria-hidden="true" className="h-px w-10 bg-accent/60" />
+                      {slide.footnote}
+                    </p>
+                  )}
                 </div>
 
                 <div className="w-full lg:col-span-6">

@@ -28,13 +28,13 @@ export default function AboutPage() {
             Finance built on <em>trust,</em> not just collateral.
           </>
         }
-        intro={`${site.name} offers gold loans, personal loans, business loans and loans against property from our branch in ${site.address.locality}, ${site.address.district}.`}
+        intro={`${site.name} offers gold loans, personal loans, business loans and loans against property.`}
       />
       <AboutStory />
       <AboutValues />
       <AboutServices />
       <CtaBand
-        title={`Visit our ${site.address.locality} branch.`}
+        title="Visit our branch."
         text="Bring your gold or your questions. Call ahead or send an enquiry and an advisor will help you with the next step."
       />
     </main>

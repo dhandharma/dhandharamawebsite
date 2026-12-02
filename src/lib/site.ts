@@ -13,30 +13,74 @@ export const site = {
   tagline: "Gold Loan & Finance Services",
   description:
     "Gold loans, personal loans, business loans and loan against property at the Dhan Dharma Finserv branch in Ponnani, Malappuram, Kerala. Transparent gold appraisal and minimal paperwork.",
-  phoneDisplay: "+91 99616 89099",
-  phoneTel: "+919961689099",
+  phoneDisplay: "+91 94003 14496",
+  phoneTel: "+919400314496",
   /** wa.me number: country code + number, digits only. */
-  whatsapp: "919961689099",
+  whatsapp: "919400314496",
   address: {
-    street: "Malappuram Road",
+    // Head office / Ponnani branch (see `branches` for every location).
+    street: "Mist-4 Building, 18/37, Eeswaramangalam",
     locality: "Ponnani",
     district: "Malappuram",
     region: "Kerala",
+    postalCode: "679576",
     country: "India",
   },
   hours: { days: "Mon – Sat", time: "9:30 AM – 6:00 PM" },
   areas: ["Ponnani", "Tirur", "Kuttippuram", "Edappal", "Malappuram"],
 } as const;
 
-export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  `${site.name}, ${site.address.street}, ${site.address.locality}, ${site.address.district}, ${site.address.region}`,
-)}`;
+export type Branch = {
+  id: string;
+  name: string;
+  /** Short label shown next to the name, e.g. "Service branch". */
+  note?: string;
+  /** Address lines exactly as they should read, top to bottom (no PIN code). */
+  lines: readonly string[];
+  pin: string;
+};
+
+export const branches: readonly Branch[] = [
+  {
+    id: "ponnani",
+    name: "Ponnani Branch",
+    lines: ["Mist-4 Building, 18/37", "Eeswaramangalam, Ponnani, Biyyam", "Kerala, India"],
+    pin: "679576",
+  },
+  {
+    id: "pattikkad",
+    name: "Pattikkad Branch",
+    note: "Service branch",
+    lines: ["VRS Building", "Pattikkad 18, Pattikkad", "Malappuram Dt"],
+    pin: "679325",
+  },
+  {
+    id: "wandoor",
+    name: "Wandoor Branch",
+    lines: ["TK Plaza", "Manjeri Road, Wandoor"],
+    pin: "679328",
+  },
+];
+
+/** Towns where new branches are opening soon. */
+export const comingSoon = ["Chavakkad", "Edappal", "Guruvayoor", "Kunnamkulam"] as const;
+
+/** Google Maps search link for one branch. */
+export function branchMapsUrl(branch: Branch) {
+  const query = [site.name, ...branch.lines, branch.pin].join(", ");
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
 
 export const navLinks = [
-  { label: "How It Works", href: "/#how-it-works" },
   { label: "About", href: "/about" },
-  { label: "Areas", href: "/#areas" },
   { label: "Contact", href: "/contact" },
+] as const;
+
+/** Footer "Explore" links: the menu links plus the Find Us section. */
+export const footerLinks = [
+  navLinks[0],
+  { label: "Areas", href: "/#areas" },
+  navLinks[1],
 ] as const;
 
 export type ServiceId = "gold" | "personal" | "business" | "property";
@@ -97,7 +141,7 @@ export const services: readonly Service[] = [
     short: "Working capital for local traders",
     eyebrow: "Enterprise growth support",
     headline: "Business & SME Loans",
-    lead: "Support for local retailers, traders and small ventures across Malappuram.",
+    lead: "Support for local retailers, traders and small ventures.",
     body: "Fund inventory purchases, seasonal working capital and retail expansion with financing tailored to your business and straightforward verification.",
     facts: [
       { label: "Focus", value: "Retail & wholesale" },
@@ -132,10 +176,9 @@ export const heroSlides = [
     eyebrow: "Trusted Gold Loan & Financial Assistance",
     lead: "Instant Gold Loans.",
     emphasis: "Maximum Value for Your Gold.",
-    body: "Fast approval, transparent appraisal, secure custody and flexible repayment tailored to your personal and business needs in Malappuram.",
+    body: "Fast approval, transparent appraisal, secure custody and flexible repayment tailored to your personal and business needs.",
     primary: { label: "Apply for Gold Loan", href: "/contact" },
     secondary: { label: "Explore Gold Loans", href: "/#services" },
-    footnote: "Ponnani · Malappuram Road",
     image: "gold" as const,
     imageAlt: "Gold jewellery, coins and an appraisal scale on a dark wooden surface",
     imagePosition: "50% 50%",
@@ -147,15 +190,14 @@ export const heroSlides = [
     eyebrow: "Personal & Business Credit",
     lead: "Empowering Ambitions.",
     emphasis: "Simple Personal Loans.",
-    body: "Transparent terms, minimal documentation and dedicated branch service in Ponnani for medical emergencies, business expansion and family needs.",
+    body: "Transparent terms, minimal documentation and dedicated branch service for medical emergencies, business expansion and family needs.",
     primary: { label: "Apply for Personal Loan", href: "/contact" },
     secondary: { label: "Call the Branch", href: `tel:${site.phoneTel}` },
-    footnote: "Walk-ins welcome · Ponnani, Malappuram",
     image: "advisor" as const,
     imageAlt: "A financial advisor assisting a customer with paperwork at a branch desk",
     imagePosition: "50% 40%",
     cardTitle: "Prompt Branch Service",
-    cardText: "Speak to an advisor at our Ponnani branch",
+    cardText: "Speak to an advisor at our branch",
     cardIcon: "handshake" as const,
   },
   {
@@ -209,25 +251,7 @@ export const trustPoints = [
   {
     icon: "mapPin" as const,
     title: "A branch you can visit",
-    text: "Talk to a real advisor at our Ponnani branch.",
-  },
-] as const;
-
-export const steps = [
-  {
-    icon: "scale" as const,
-    title: "Transparent Appraisal",
-    text: "Digital carat testing and precision weighing right before your eyes.",
-  },
-  {
-    icon: "fileText" as const,
-    title: "Simple KYC",
-    text: "Minimal paperwork with only Aadhaar or a valid identity proof.",
-  },
-  {
-    icon: "banknote" as const,
-    title: "Funds Disbursed",
-    text: "Funds credited to your bank account or paid as spot cash.",
+    text: "Talk to a real advisor at our branch.",
   },
 ] as const;
 
