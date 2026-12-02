@@ -39,12 +39,10 @@ export function Areas() {
     <section id="areas" aria-labelledby="areas-heading" className="bg-white py-20 lg:py-28">
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="flex flex-col gap-8 lg:col-span-5">
-          <SectionHeading
-            eyebrow="Find Us"
-            title={<span id="areas-heading">Serving Malappuram &amp; coastal Kerala</span>}
-          />
+          <SectionHeading title={<span id="areas-heading">We&rsquo;re Here to Help</span>} />
           <p className="text-lg leading-8 text-muted">
-            Visit any of our {branches.length} branches, or call ahead to speak with an advisor.
+            Connect with our team, explore our services, or visit any of our branches. Call ahead to speak with an advisor
+            and get the assistance you need.
           </p>
 
           <dl className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
