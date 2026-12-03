@@ -26,7 +26,7 @@ export const site = {
     postalCode: "679576",
     country: "India",
   },
-  hours: { days: "Mon – Sat", time: "9:30 AM – 6:00 PM" },
+  hours: { days: "Mon – Sat", time: "10:00 AM – 5:00 PM" },
   areas: ["Ponnani", "Tirur", "Kuttippuram", "Edappal", "Malappuram"],
 } as const;
 
@@ -207,7 +207,6 @@ export const heroSlides = [
     body: "Fund inventory purchases, seasonal working capital and retail expansion with financing tailored to your business and straightforward verification.",
     primary: { label: "Enquire about Business Loans", href: "/contact" },
     secondary: { label: "Explore Services", href: "/#services" },
-    footnote: "Retail & wholesale · Direct account transfer",
     image: "gold" as const,
     imageAlt: "Gold jewellery and an appraisal scale",
     imagePosition: "15% 60%",
@@ -222,7 +221,6 @@ export const heroSlides = [
     body: "Use the value of your commercial or residential property to secure larger funds, with extended tenures and personalised repayment schedules.",
     primary: { label: "Contact us about Property Loans", href: "/contact" },
     secondary: { label: "Call the Branch", href: `tel:${site.phoneTel}` },
-    footnote: "Long tenure · Dedicated advisor",
     image: "advisor" as const,
     imageAlt: "A financial advisor assisting a customer with paperwork at a branch desk",
     imagePosition: "78% 50%",

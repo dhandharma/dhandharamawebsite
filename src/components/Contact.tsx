@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/ContactForm";
-import { branchMapsUrl, branches, site } from "@/lib/site";
+import { branchMapsUrl, branches, comingSoon, site } from "@/lib/site";
 
 function InfoCard({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
@@ -91,11 +91,11 @@ export function Contact() {
 
           <Reveal delay={240}>
             <div className="rounded-lg bg-brand p-6 text-white">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Areas we serve</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Branches opening soon</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
-                {site.areas.map((area) => (
-                  <li key={area} className="rounded-md border border-white/15 px-3 py-1.5 text-sm font-medium text-white/90">
-                    {area}
+                {comingSoon.map((town) => (
+                  <li key={town} className="rounded-md border border-dashed border-white/25 px-3 py-1.5 text-sm font-medium text-white/90">
+                    {town}
                   </li>
                 ))}
               </ul>
