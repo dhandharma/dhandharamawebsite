@@ -8,16 +8,17 @@ import { Button } from "@/components/ui/Button";
 const field =
   "w-full rounded-md border border-line bg-white px-4 py-3 text-ink placeholder:text-muted/60 transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-accent/40 aria-[invalid=true]:border-red-700";
 
-/**
- * Enquiry form. There is no backend, so a valid submission opens a pre-filled WhatsApp chat
- * with the branch number. Swap `onSubmit` for an API call if/when a backend exists.
- */
+const WEB3FORMS_ACCESS_KEY = "2b455c7e-3e53-4cd5-bfb9-ae087806079d";
+
+/** Enquiry form. A valid submission is posted to the Web3Forms API. */
 export function ContactForm() {
   const uid = useId();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const name = String(data.get("name") ?? "").trim();
@@ -35,17 +36,30 @@ export function ContactForm() {
       return;
     }
 
-    const text = [
-      `Hello ${site.name}, I would like to enquire.`,
-      `Name: ${name}`,
-      `Phone: ${phone}`,
-      `Regarding: ${purpose}`,
-      message && `Message: ${message}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
-    window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
-    setSent(true);
+    const form = e.currentTarget;
+    setSending(true);
+    setFailed(false);
+    try {
+      const payload = new FormData();
+      payload.append("access_key", WEB3FORMS_ACCESS_KEY);
+      payload.append("subject", `New enquiry from ${name} - ${site.name}`);
+      payload.append("from_name", site.name);
+      payload.append("name", name);
+      payload.append("phone", phone);
+      payload.append("purpose", purpose);
+      payload.append("message", message || "(no message)");
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: payload });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message || "Submit failed");
+      setSent(true);
+      form.reset();
+    } catch (err) {
+      console.error("Enquiry form error:", err);
+      setSent(false);
+      setFailed(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   const err = (key: string) => errors[key];
@@ -142,17 +156,28 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Button type="submit" className="sm:self-start">
-          Send enquiry
+        <Button type="submit" className="sm:self-start" disabled={sending}>
+          {sending ? "Sending..." : "Send enquiry"}
           <ArrowRight aria-hidden="true" className="size-[18px] transition-transform group-hover:translate-x-0.5" />
         </Button>
-        <p className="text-sm text-muted">Opens WhatsApp with your details filled in.</p>
+        <p className="text-sm text-muted">We&rsquo;ll get back to you shortly.</p>
       </div>
 
-      <p role="status" className={sent ? "rounded-md bg-brand-tint px-4 py-3 text-sm text-brand" : "sr-only"}>
+      <p
+        role="status"
+        className={
+          sent
+            ? "rounded-md border border-brand/30 bg-brand-tint px-4 py-4 text-base font-semibold text-brand"
+            : failed
+              ? "rounded-md bg-red-50 px-4 py-3 text-sm text-red-700"
+              : "sr-only"
+        }
+      >
         {sent
-          ? `WhatsApp should now be open. If it didn't open, call us on ${site.phoneDisplay}.`
-          : ""}
+          ? "Thank you for submitting! We've received your enquiry and will contact you soon."
+          : failed
+            ? `Something went wrong. Please try again or call us on ${site.phoneDisplay}.`
+            : ""}
       </p>
     </form>
   );
