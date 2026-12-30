@@ -48,7 +48,7 @@ export function Footer() {
         </nav>
 
         <div className="lg:col-span-3">
-          <h2 className={heading}>Branches</h2>
+          <h2 className={heading}>Branch</h2>
           <address className="flex flex-col gap-4 not-italic">
             {branches.map((branch) => (
               <div key={branch.id} className="flex gap-3 text-white/75">

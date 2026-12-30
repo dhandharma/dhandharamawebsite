@@ -41,7 +41,7 @@ export function Areas() {
         <Reveal className="flex flex-col gap-8 lg:col-span-5">
           <SectionHeading title={<span id="areas-heading">We&rsquo;re Here to Help</span>} />
           <p className="text-lg leading-8 text-muted">
-            Connect with our team, explore our services, or visit any of our branches. Call ahead to speak with an advisor
+            Connect with our team, explore our services, or visit our branch. Call ahead to speak with an advisor
             and get the assistance you need.
           </p>
 

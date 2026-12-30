@@ -33,7 +33,7 @@ export const site = {
 export type Branch = {
   id: string;
   name: string;
-  /** Short label shown next to the name, e.g. "Service branch". */
+  /** Optional short label shown next to the name. */
   note?: string;
   /** Address lines exactly as they should read, top to bottom (no PIN code). */
   lines: readonly string[];
@@ -46,19 +46,6 @@ export const branches: readonly Branch[] = [
     name: "Ponnani Branch",
     lines: ["Mist-4 Building, 18/37", "Eeswaramangalam, Ponnani, Biyyam", "Kerala, India"],
     pin: "679576",
-  },
-  {
-    id: "pattikkad",
-    name: "Pattikkad Branch",
-    note: "Service branch",
-    lines: ["VRS Building", "Pattikkad 18, Pattikkad", "Malappuram Dt"],
-    pin: "679325",
-  },
-  {
-    id: "wandoor",
-    name: "Wandoor Branch",
-    lines: ["TK Plaza", "Manjeri Road, Wandoor"],
-    pin: "679328",
   },
 ];
 
